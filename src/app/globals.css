@@ -3,25 +3,114 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #0a0a0a;
+  --foreground: #ededed;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+/* Tile flip animation */
+@keyframes flip {
+  0% {
+    transform: rotateX(0deg);
   }
+  50% {
+    transform: rotateX(90deg);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+.animate-flip {
+  animation: flip 0.5s ease-in-out forwards;
+  transform-style: preserve-3d;
+}
+
+/* Fade in */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* Scale in */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.3s ease-out forwards;
+}
+
+/* Slide in from right */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slideIn {
+  animation: slideIn 0.4s ease-out forwards;
+}
+
+
+/* Pulsing glow on title letters */
+@keyframes pulseGlow {
+  0%, 100% {
+    filter: brightness(1) drop-shadow(0 0 0px currentColor);
+  }
+  50% {
+    filter: brightness(1.4) drop-shadow(0 0 8px currentColor);
+  }
+}
+
+.animate-pulse-glow span {
+  animation: pulseGlow 2.5s ease-in-out infinite;
+}
+
+.animate-pulse-glow span:nth-child(1) { animation-delay: 0s; }
+.animate-pulse-glow span:nth-child(2) { animation-delay: 0.3s; }
+.animate-pulse-glow span:nth-child(3) { animation-delay: 0.6s; }
+.animate-pulse-glow span:nth-child(4) { animation-delay: 0.9s; }
+.animate-pulse-glow span:nth-child(5) { animation-delay: 1.2s; }
+.animate-pulse-glow span:nth-child(6) { animation-delay: 1.5s; }
+.animate-pulse-glow span:nth-child(7) { animation-delay: 1.8s; }
+.animate-pulse-glow span:nth-child(8) { animation-delay: 2.1s; }
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #404040;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #525252;
 }
